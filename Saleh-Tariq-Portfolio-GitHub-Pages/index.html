@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Saleh Tariq — IT Student &amp; Developer</title>
+<meta name="description" content="Portfolio of Saleh Tariq Saleh Al-Deif Allah — IT student from Jordan, BITC Level 3. Web &amp; app development, cybersecurity, game development." />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05080f;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.10);--txt:#e9eefb;--muted:#95a3c0;
+  --a1:#22d3ee;--a2:#7c6cff;--a3:#34d399;
+  --r:20px;--shadow:0 24px 70px rgba(0,0,0,.5);
+  --grad:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3));
+}
+html[data-theme="light"]{
+  --bg:#f4f7fd;--card:rgba(255,255,255,.85);--card2:#ffffff;
+  --line:rgba(15,23,42,.10);--txt:#0b1322;--muted:#51617f;
+  --shadow:0 24px 60px rgba(15,23,42,.13);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,"Noto Sans Arabic",Tahoma,sans-serif;
+  background:var(--bg);color:var(--txt);line-height:1.75;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 10% -12%,rgba(34,211,238,.16),transparent 62%),
+    radial-gradient(820px 600px at 92% -4%,rgba(124,108,255,.18),transparent 62%),
+    radial-gradient(760px 700px at 50% 112%,rgba(52,211,153,.10),transparent 62%);}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(127,160,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(127,160,220,.06) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(circle at 50% 18%,#000,transparent 78%);
+  mask-image:radial-gradient(circle at 50% 18%,#000,transparent 78%);}
+::selection{background:rgba(34,211,238,.3)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ---------- progress ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;background:var(--grad);box-shadow:0 0 16px rgba(34,211,238,.7)}
+html[dir="rtl"] #progress{left:auto;right:0}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:110;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(5,8,15,.55);border-bottom:1px solid transparent;transition:.35s}
+html[data-theme="light"] .nav{background:rgba(244,247,253,.75)}
+.nav.scrolled{border-bottom-color:var(--line);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.nav-in{max-width:1160px;margin:auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
+.brand .mark{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;
+  color:#04121a;font-size:14px;font-weight:900;letter-spacing:-.5px;box-shadow:0 8px 22px rgba(34,211,238,.35)}
+.nav-links{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap}
+.nav-links a{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--muted);transition:.2s;position:relative}
+.nav-links a:hover{color:var(--txt);background:var(--card2)}
+.nav-links a.active{color:var(--txt)}
+.nav-links a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--grad)}
+.nav-tools{display:flex;gap:8px;align-items:center;margin-inline-start:6px}
+.tbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--txt);cursor:pointer;font-weight:800;font-size:13px;display:grid;place-items:center;transition:.22s;font-family:inherit}
+.tbtn:hover{background:var(--card2);transform:translateY(-2px);border-color:rgba(34,211,238,.45)}
+.burger{display:none}
+@media(max-width:960px){
+  .nav-links{position:fixed;top:64px;left:12px;right:12px;flex-direction:column;background:var(--card2);
+    border:1px solid var(--line);border-radius:16px;padding:10px;gap:2px;box-shadow:var(--shadow);
+    transform:translateY(-14px);opacity:0;pointer-events:none;transition:.28s;backdrop-filter:blur(20px);max-height:70vh;overflow:auto}
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+  .nav-links a{padding:12px 14px;font-size:15px}
+  .nav-links a.active::after{display:none}
+  .burger{display:grid}
+}
+html[data-theme="light"] .nav-links{background:#fff}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1160px;margin:auto;padding:0 22px}
+section{padding:96px 0;position:relative}
+.sec-head{max-width:720px;margin-bottom:44px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:2px;
+  text-transform:uppercase;color:var(--a1);margin-bottom:12px}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--grad)}
+h2.sec-title{font-size:clamp(26px,4vw,40px);line-height:1.25;font-weight:800;letter-spacing:-.5px;margin-bottom:12px}
+.sec-desc{color:var(--muted);font-size:16.5px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- hero ---------- */
+.hero{padding-top:132px;padding-bottom:80px;min-height:100vh;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;width:100%}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;border:1px solid var(--line);
+  background:var(--card);font-size:13px;font-weight:600;color:var(--muted);margin-bottom:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--a3);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero-hello{color:var(--muted);font-size:17px;font-weight:600;margin-bottom:6px}
+h1.hero-name{font-size:clamp(32px,5.4vw,58px);line-height:1.1;font-weight:900;letter-spacing:-1.4px;margin-bottom:16px}
+.typer{font-size:clamp(16px,2.3vw,21px);font-weight:700;min-height:34px;margin-bottom:16px;color:var(--a1)}
+.typer .cursor{display:inline-block;width:2px;height:1em;background:var(--a1);vertical-align:-2px;margin-inline-start:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-desc{color:var(--muted);font-size:16.5px;max-width:560px;margin-bottom:28px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.btn{padding:13px 24px;border-radius:13px;font-weight:700;font-size:15px;cursor:pointer;border:1px solid var(--line);
+  background:var(--card);color:var(--txt);transition:.25s;display:inline-flex;align-items:center;gap:9px;font-family:inherit}
+.btn:hover{transform:translateY(-3px);background:var(--card2);border-color:rgba(34,211,238,.4)}
+.btn.primary{background:var(--grad);color:#04121a;border:none;box-shadow:0 12px 32px rgba(34,211,238,.32)}
+.btn.primary:hover{box-shadow:0 18px 42px rgba(34,211,238,.45)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:12.5px;
+  font-weight:700;color:var(--muted);letter-spacing:.3px}
+.chip.k{color:var(--a1);border-color:rgba(34,211,238,.3)}
+
+.photo-wrap{position:relative;justify-self:center;width:min(400px,86vw)}
+.photo-ring{position:absolute;inset:-12px;border-radius:32px;background:conic-gradient(from 0deg,var(--a1),var(--a2),var(--a3),var(--a1));
+  filter:blur(16px);opacity:.55;animation:spin 12s linear infinite;z-index:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo-box{position:relative;z-index:1;border-radius:26px;overflow:hidden;border:1px solid var(--line);
+  background:var(--card2);box-shadow:var(--shadow);aspect-ratio:4/5}
+.photo-box img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .8s}
+.photo-box:hover img{transform:scale(1.05)}
+.photo-box::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,15,.82) 0%,rgba(5,8,15,.1) 42%,transparent 66%)}
+.photo-cap{position:absolute;bottom:16px;left:16px;right:16px;z-index:2;display:flex;justify-content:space-between;
+  align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.photo-cap span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:5px 11px;border-radius:9px;backdrop-filter:blur(8px)}
+.pf-fallback{display:none;width:100%;height:100%;place-items:center;font-size:74px;font-weight:900;
+  background:var(--grad);color:#04121a;letter-spacing:-3px}
+.float-card{position:absolute;z-index:3;padding:11px 15px;border-radius:14px;background:var(--card2);
+  border:1px solid var(--line);box-shadow:var(--shadow);font-size:12.5px;font-weight:800;backdrop-filter:blur(14px);white-space:nowrap}
+.fc1{top:22px;left:-26px;animation:float 5s ease-in-out infinite}
+.fc2{bottom:78px;right:-30px;animation:float 5s ease-in-out infinite .9s}
+@keyframes float{50%{transform:translateY(-11px)}}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:44px;text-align:center}
+  .sec-head{margin-inline:auto;text-align:center}
+  .hero-desc{margin-inline:auto}
+  .hero-btns,.chips{justify-content:center}
+  .nav-links a.active::after{display:none}
+  .fc1{left:-8px}.fc2{right:-8px}
+  .hero{padding-top:112px}
+}
+@media(max-width:520px){.float-card{display:none}}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px}
+.stat{padding:20px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center;transition:.25s}
+.stat:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.4);background:var(--card2)}
+.stat b{display:block;font-size:clamp(24px,3.6vw,34px);font-weight:900;line-height:1.1;background:var(--grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stat small{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.4px;display:block;margin-top:4px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:360px){.stats{grid-template-columns:1fr}}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
+.about-text p{color:var(--muted);margin-bottom:16px;font-size:16px}
+.about-text strong{color:var(--txt);font-weight:700}
+.info-card{border-radius:var(--r);border:1px solid var(--line);background:var(--card);overflow:hidden}
+.info-row{display:flex;justify-content:space-between;gap:16px;padding:13px 20px;border-bottom:1px solid var(--line);font-size:14.5px}
+.info-row:last-child{border-bottom:none}
+.info-row span:first-child{color:var(--muted);font-weight:600;flex-shrink:0}
+.info-row span:last-child{font-weight:700;text-align:end}
+.info-row:hover{background:var(--card2)}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;padding-inline-start:34px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(to bottom,var(--a1),var(--a2),var(--a3),transparent);border-radius:2px;opacity:.8}
+html[dir="rtl"] .tl::before{left:auto;right:8px}
+.tl-item{position:relative;margin-bottom:26px}
+.tl-item::before{content:"";position:absolute;left:-34px;top:22px;width:14px;height:14px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--a1);box-shadow:0 0 0 4px rgba(34,211,238,.14)}
+html[dir="rtl"] .tl-item::before{left:auto;right:-34px}
+.tl-card{padding:22px 24px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:.28s}
+.tl-card:hover{transform:translateX(6px);background:var(--card2);border-color:rgba(34,211,238,.35)}
+html[dir="rtl"] .tl-card:hover{transform:translateX(-6px)}
+.tl-year{font-size:12.5px;font-weight:900;letter-spacing:1.6px;color:var(--a1);margin-bottom:6px}
+.tl-title{font-size:18px;font-weight:800;margin-bottom:7px}
+.tl-desc{color:var(--muted);font-size:14.8px}
+.tl-tag{display:inline-block;margin-top:11px;padding:3px 10px;border-radius:7px;font-size:11.5px;font-weight:800;
+  letter-spacing:.6px;background:rgba(52,211,153,.14);color:var(--a3);border:1px solid rgba(52,211,153,.28)}
+@media(max-width:600px){.tl{padding-inline-start:26px}}
+
+/* ---------- skills ---------- */
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.tab{padding:9px 18px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  font-size:13.5px;font-weight:700;cursor:pointer;transition:.22s;font-family:inherit}
+.tab:hover{color:var(--txt);background:var(--card2)}
+.tab.on{background:var(--grad);color:#04121a;border-color:transparent;box-shadow:0 8px 24px rgba(34,211,238,.28)}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.skill{padding:17px 19px;border-radius:14px;background:var(--card);border:1px solid var(--line);transition:.25s}
+.skill:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.38);background:var(--card2)}
+.skill-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.skill-name{font-weight:700;font-size:15px}
+.skill-pct{font-size:12.5px;font-weight:800;color:var(--a1)}
+.bar{height:7px;border-radius:99px;background:rgba(127,160,220,.16);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- projects ---------- */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.proj{padding:26px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:.3s;
+  display:flex;flex-direction:column;position:relative;overflow:hidden}
+.proj::before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,rgba(34,211,238,.13),transparent 45%);
+  opacity:0;transition:.35s;pointer-events:none}
+.proj:hover{transform:translateY(-7px);border-color:rgba(34,211,238,.42);background:var(--card2);box-shadow:var(--shadow)}
+.proj:hover::before{opacity:1}
+.proj-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:23px;
+  background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.24);margin-bottom:16px}
+.proj h3{font-size:17.5px;font-weight:800;margin-bottom:8px}
+.proj p{color:var(--muted);font-size:14.3px;margin-bottom:16px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{padding:4px 10px;border-radius:7px;font-size:11.5px;font-weight:700;background:rgba(124,108,255,.14);
+  color:#a99cff;border:1px solid rgba(124,108,255,.25)}
+html[data-theme="light"] .tag{color:#5b48e0}
+
+/* ---------- interests ---------- */
+.int-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.int{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:.28s}
+.int:hover{transform:translateY(-6px);background:var(--card2);border-color:rgba(52,211,153,.35)}
+.int-ico{font-size:25px;margin-bottom:12px}
+.int h3{font-size:15.5px;font-weight:800;margin-bottom:6px}
+.int p{color:var(--muted);font-size:13.6px;line-height:1.65}
+.note{margin-top:20px;padding:14px 18px;border-radius:12px;border:1px dashed rgba(34,211,238,.35);
+  background:rgba(34,211,238,.07);font-size:14px;color:var(--muted)}
+.note b{color:var(--a1)}
+
+/* ---------- advice ---------- */
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+.tip{padding:24px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:.28s;position:relative}
+.tip:hover{transform:translateY(-5px);background:var(--card2);border-color:rgba(124,108,255,.4)}
+.tip-n{font-size:12px;font-weight:900;letter-spacing:1.4px;color:var(--a2);margin-bottom:9px}
+html[data-theme="light"] .tip-n{color:#5b48e0}
+.tip h3{font-size:16.5px;font-weight:800;margin-bottom:8px;line-height:1.45}
+.tip p{color:var(--muted);font-size:14.2px}
+
+.road{margin-top:64px}
+.road-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:26px}
+.phase{padding:22px;border-radius:16px;border:1px solid var(--line);background:var(--card);position:relative;transition:.28s}
+.phase:hover{transform:translateY(-5px);border-color:rgba(52,211,153,.4);background:var(--card2)}
+.phase-m{font-size:11.5px;font-weight:900;letter-spacing:1.4px;color:var(--a3);margin-bottom:8px}
+.phase h4{font-size:15.5px;font-weight:800;margin-bottom:11px}
+.phase ul{list-style:none;display:grid;gap:7px}
+.phase li{font-size:13.6px;color:var(--muted);padding-inline-start:18px;position:relative;line-height:1.6}
+.phase li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--a1)}
+
+/* ---------- contact ---------- */
+.contact-card{padding:44px 30px;border-radius:24px;border:1px solid var(--line);background:var(--card);
+  text-align:center;position:relative;overflow:hidden}
+.contact-card::before{content:"";position:absolute;top:-50%;left:-20%;width:140%;height:200%;
+  background:radial-gradient(circle at 50% 0%,rgba(34,211,238,.16),transparent 55%);pointer-events:none}
+.contact-card h2{position:relative;font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:-.6px;margin-bottom:10px}
+.contact-card p{position:relative;color:var(--muted);max-width:520px;margin:0 auto 26px;font-size:16px}
+.email-line{position:relative;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:13px;
+  background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:15px;margin-bottom:32px;flex-wrap:wrap;justify-content:center}
+.copy-btn{border:1px solid var(--line);background:transparent;color:var(--a1);border-radius:9px;padding:5px 11px;
+  font-size:12px;font-weight:800;cursor:pointer;transition:.22s;font-family:inherit}
+.copy-btn:hover{background:rgba(34,211,238,.13)}
+.socials{position:relative;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.soc{width:66px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:15px;
+  border:1px solid var(--line);background:var(--card);transition:.25s}
+.soc:hover{transform:translateY(-6px);background:var(--card2);border-color:currentColor;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.soc svg{width:25px;height:25px;transition:.25s}
+.soc span{font-size:10.5px;font-weight:800;letter-spacing:.4px;color:var(--muted)}
+.soc:hover span{color:currentColor}
+.soc[data-c="github"]{color:#c9d1d9}html[data-theme="light"] .soc[data-c="github"]{color:#24292f}
+.soc[data-c="email"]{color:#22d3ee}
+.soc[data-c="whatsapp"]{color:#25d366}
+.soc[data-c="telegram"]{color:#29a9eb}
+.soc[data-c="discord"]{color:#7c86ff}
+.soc[data-c="facebook"]{color:#1877f2}
+.soc[data-c="tiktok"]{color:#ff2d55}
+
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,26px);opacity:0;pointer-events:none;
+  padding:12px 22px;border-radius:12px;background:var(--grad);color:#04121a;font-weight:800;font-size:13.5px;
+  z-index:200;transition:.3s;box-shadow:0 16px 40px rgba(34,211,238,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:13.5px}
+footer b{color:var(--txt)}
+#toTop{position:fixed;bottom:22px;inset-inline-end:22px;width:46px;height:46px;border-radius:50%;z-index:100;
+  border:1px solid var(--line);background:var(--card2);color:var(--txt);cursor:pointer;font-size:19px;
+  display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(12px);font-family:inherit}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--grad);color:#04121a;transform:translateY(-4px)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#home" class="brand"><span class="mark">ST</span><span id="brandName">Saleh Tariq</span></a>
+    <div class="nav-links" id="navLinks"></div>
+    <div class="nav-tools">
+      <button class="tbtn" id="langBtn" title="Language">AR</button>
+      <button class="tbtn" id="themeBtn" title="Theme">☾</button>
+      <button class="tbtn burger" id="burger" title="Menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="badge"><span class="dot"></span><span data-i18n="hero.badge"></span></div>
+          <div class="hero-hello" data-i18n="hero.hello"></div>
+          <h1 class="hero-name" id="heroName" data-i18n="hero.name"></h1>
+          <div class="typer"><span id="typeText"></span><span class="cursor"></span></div>
+          <p class="hero-desc" data-i18n="hero.desc"></p>
+          <div class="hero-btns">
+            <a href="#projects" class="btn primary"><span data-i18n="hero.btn1"></span> →</a>
+            <a href="#contact" class="btn"><span data-i18n="hero.btn2"></span></a>
+          </div>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="photo-wrap">
+          <div class="photo-ring"></div>
+          <div class="float-card fc1" id="fc1"></div>
+          <div class="float-card fc2" id="fc2"></div>
+          <div class="photo-box">
+            <img id="pfImg" alt="Saleh Tariq" src="https://tos.lingkeai.vip/yonghu/2026.12/10/20261210221314_5ac13e4bf22f912dae5c.png" />
+            <div class="pf-fallback" id="pfFallback">ST</div>
+            <div class="photo-cap"><span id="capLeft"></span><span id="capRight"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><b class="count" data-to="4">0</b><small data-i18n="stat.years"></small></div>
+        <div class="stat"><b class="count" data-to="8">0</b><small data-i18n="stat.langs"></small></div>
+        <div class="stat"><b class="count" data-to="4">0</b><small data-i18n="stat.tools"></small></div>
+        <div class="stat"><b class="count" data-to="1">0</b><small data-i18n="stat.cert"></small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow" data-i18n="about.eyebrow"></div>
+        <h2 class="sec-title" data-i18n="about.title"></h2>
+        <p class="sec-desc" data-i18n="about.desc"></p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal" id="aboutText"></div>
+        <div class="info-card reveal" id="infoGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY ============ -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow" data-i18n="journey.eyebrow"></div>
+        <h2 class="sec-title" data-i18n="journey.title"></h2>
+        <p class="sec-desc" data-i18n="journey.desc"></p>
+      </div>
+      <div class="tl" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow" data-i18n="skills.eyebrow"></div>
+        <h2 class="sec-title" data-i18n="skills.title"></h2>
+        <p class="sec-desc" data-i18n="skills.desc"></p>
+      </div>
+      <div class="tabs" id="skillTabs"></div>
+      <div class="skill-grid" id="skillGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow" data-i18n="proj.eyebrow"></div>
+        <h2 class="sec-title" data-i18n="proj.title"></h2>
+        <p class="sec-desc" data-i18n="proj.desc"></p>
+      </div>
+      <div class="filters" id="projFilters"></div>
+      <div class="proj-grid" id="projGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ INTERESTS ============ -->
+  <section id="interests">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow" data-i18n="int.eyebrow"></div>
+        <h2 class="sec-title" data-i18n="int.title"></h2>
+        <p class="sec-desc" data-i18n="int.desc"></p>
+      </div>
+      <div class="int-grid" id="intGrid"></div>
+      <div class="note reveal" data-i18n="int.note"></div>
+    </div>
+  </section>
+
+  <!-- ============ ADVICE ============ -->
+  <section id="advice">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow" data-i18n="adv.eyebrow"></div>
+        <h2 class="sec-title" data-i18n="adv.title"></h2>
+        <p class="sec-desc" data-i18n="adv.desc"></p>
+      </div>
+      <div class="tips" id="tips"></div>
+
+      <div class="road">
+        <div class="sec-head reveal" style="margin-bottom:0">
+          <div class="eyebrow" data-i18n="road.eyebrow"></div>
+          <h2 class="sec-title" data-i18n="road.title"></h2>
+        </div>
+        <div class="road-grid" id="roadmap"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <h2 data-i18n="contact.title"></h2>
+        <p data-i18n="contact.desc"></p>
+        <div class="email-line">
+          <span id="emailText">salhaldyfallh7@gmail.com</span>
+          <button class="copy-btn" id="copyBtn" data-i18n="contact.copy"></button>
+        </div>
+        <div class="socials" id="socials"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div id="footerText"></div>
+  </div>
+</footer>
+
+<button id="toTop" title="Top">↑</button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   SALEH TARIQ — PORTFOLIO  (single file, zero dependencies)
+   ========================================================= */
+
+const UI = {
+  en: {
+    "nav.home":"Home","nav.about":"About","nav.journey":"Journey","nav.skills":"Skills",
+    "nav.projects":"Projects","nav.interests":"Interests","nav.advice":"Advice","nav.contact":"Contact",
+    "hero.badge":"Open to internships &amp; collaborations",
+    "hero.hello":"Hi, I’m",
+    "hero.name":"Saleh Tariq",
+    "hero.desc":"A 17-year-old Information Technology student from Jordan. I started with nothing but curiosity in 2022 — and I have been building, breaking and documenting things ever since.",
+    "hero.btn1":"View my work","hero.btn2":"Get in touch",
+    "stat.years":"Years learning","stat.langs":"Programming languages","stat.tools":"Dev tools","stat.cert":"BTEC certificate",
+    "about.eyebrow":"Who I am","about.title":"Get to know me","about.desc":"The short version: a student who started on his own, kept going, and turned curiosity into a direction.",
+    "journey.eyebrow":"Timeline","journey.title":"From 2022 to now","journey.desc":"No shortcuts, no private academy — just a search bar and four years of showing up.",
+    "skills.eyebrow":"Capabilities","skills.title":"Skills &amp; technologies","skills.desc":"Honest levels — not everything is advanced yet, and that is exactly the point.",
+    "proj.eyebrow":"Work","proj.title":"Projects &amp; builds","proj.desc":"Six builds that represent the tracks I am training in. Replace these with your own repos as they ship.",
+    "int.eyebrow":"Interests","int.title":"What I am drawn to","int.desc":"The fields I read about on my own time — the direction I want my career to take.",
+    "int.note":"<b>Important:</b> these are <b>interests, not my major</b>. My major is <b>Information Technology (BITC)</b>. Computer science is something I study on the side because I love it.",
+    "adv.eyebrow":"For students like me","adv.title":"What I would tell my 2022 self","adv.desc":"Ten things I learned the slow way, so someone else can take the fast one.",
+    "road.eyebrow":"Plan","road.title":"The next 36 months",
+    "contact.title":"Let’s build something","contact.desc":"Open to internships, student collaborations, and anyone who wants to learn together.",
+    "contact.copy":"Copy",
+    "footer.rights":"© <b>Saleh Tariq Saleh Al-Deif Allah</b> — Jordan. Built from scratch, one file.",
+    "misc.menu":"Menu","misc.top":"Top","misc.lang":"AR",
+    "cap.age":"years","cap.loc":"Jordan"
+  },
+  ar: {
+    "nav.home":"الرئيسية","nav.about":"من أنا","nav.journey":"المسيرة","nav.skills":"المهارات",
+    "nav.projects":"المشاريع","nav.interests":"الاهتمامات","nav.advice":"نصائحي","nav.contact":"تواصل",
+    "hero.badge":"متاح للتدريب والتعاون",
+    "hero.hello":"مرحباً، أنا",
+    "hero.name":"صالح طارق الضيف الله",
+    "hero.desc":"طالب تكنولوجيا معلومات عمري 17 عاماً من الأردن. بدأت في 2022 بلا شيء سوى الفضول — ومنذ ذلك الحين أبني وأفكّ وأوثّق كل ما أتعلّمه.",
+    "hero.btn1":"شاهد أعمالي","hero.btn2":"تواصل معي",
+    "stat.years":"سنوات تعلّم","stat.langs":"لغات برمجة","stat.tools":"أدوات تطوير","stat.cert":"شهادة BTEC",
+    "about.eyebrow":"من أنا","about.title":"تعرّف عليّ","about.desc":"باختصار: طالب بدأ بنفسه، أكمل الطريق، وحوّل الفضول إلى اتجاه واضح.",
+    "journey.eyebrow":"خط زمني","journey.title":"من 2022 إلى اليوم","journey.desc":"لا طرق مختصرة ولا أكاديمية خاصة — فقط محرّك بحث وأربع سنوات من الاستمرار.",
+    "skills.eyebrow":"القدرات","skills.title":"المهارات والتقنيات","skills.desc":"مستويات صادقة — ليست كلها متقدمة بعد، وهذا هو المقصود بالضبط.",
+    "proj.eyebrow":"الأعمال","proj.title":"المشاريع والتطبيقات","proj.desc":"ستة أعمال تمثّل المسارات التي أتدرّب عليها. استبدلها بمشاريعك الحقيقية عند إنجازها.",
+    "int.eyebrow":"الاهتمامات","int.title":"ما يجذبني","int.desc":"المجالات التي أقرأ عنها في وقتي الحر — والاتجاه الذي أريد أن تأخذني إليه مهنتي.",
+    "int.note":"<b>مهم:</b> هذه <b>اهتمامات وليست تخصصي</b>. تخصصي هو <b>تكنولوجيا المعلومات (BITC)</b>. أما علم الحاسوب فأدرسه على الجانب لأني أحبه.",
+    "adv.eyebrow":"لطلاب مثلي","adv.title":"ما كنت أتمنى أن أقوله لنفسي في 2022","adv.desc":"عشرة أشياء تعلّمتها بالطريقة البطيئة، حتى يأخذها غيري بالطريقة السريعة.",
+    "road.eyebrow":"الخطة","road.title":"الستة والثلاثون شهراً القادمة",
+    "contact.title":"لنبنِ شيئاً معاً","contact.desc":"متاح للتدريب، وللتعاون الطلابي، ولمن يريد أن يتعلّم معي.",
+    "contact.copy":"نسخ",
+    "footer.rights":"© <b>صالح طارق صالح الضيف الله</b> — .",
+    "misc.menu":"القائمة","misc.top":"أعلى","misc.lang":"EN",
+    "cap.age":"سنة","cap.loc":"الأردن"
+  }
+};
+
+/* ---------------- personal data ---------------- */
+const DOB = new Date(2009, 8, 11); // 11 September 2009
+const EMAIL = "salhaldyfallh7@gmail.com";
+
+function ageParts(){
+  const now = new Date();
+  let y = now.getFullYear() - DOB.getFullYear();
+  let m = now.getMonth() - DOB.getMonth();
+  let d = now.getDate() - DOB.getDate();
+  if (d < 0){ m--; const prev = new Date(now.getFullYear(), now.getMonth(), 0).getDate(); d += prev; }
+  if (m < 0){ y--; m += 12; }
+  return { y, m, d };
+}
+
+const CHIPS = [
+  {en:"Python",ar:"Python"},{en:"SQL",ar:"SQL"},{en:"JavaScript",ar:"JavaScript"},
+  {en:"C++",ar:"C++"},{en:"C#",ar:"C#"},{en:"Dart · Flutter",ar:"Dart · Flutter"},
+  {en:"Kali Linux",ar:"Kali Linux",k:1},{en:"Unity",ar:"Unity"},{en:"Godot",ar:"Godot"},{en:"VS Code",ar:"VS Code"}
+];
+
+const ABOUT_P = {
+  en:[
+    "I’m <strong>Saleh Tariq Saleh Al-Deif Allah</strong>, a 17-year-old Information Technology student from <strong>Jordan</strong>. I study <strong>BITC — Information Technology (IT)</strong>, and I’m currently in my <strong>second year, working through Level 3</strong>.",
+    "I earned a <strong>Pearson BTEC Level 2 certificate in 2025</strong>, and I finished my first year of Level 3 with a <strong>Distinction (D)</strong>. Not because I was the smartest in the room — because I kept showing up when the material got boring.",
+    "My work sits across four tracks: <strong>web and app development</strong>, <strong>cybersecurity and incident handling</strong>, <strong>game development</strong> in Unity and Godot, and <strong>data modelling</strong> with SQL. I write code in Python, JavaScript, C++, C#, Dart and SQL.",
+    "Computer science, digital forensics, networking and graphics are my <strong>interests</strong>, not my major — they are what I read about after class. My next goal is university, and I would rather arrive there with a portfolio than with an empty GitHub."
+  ],
+  ar:[
+    "أنا <strong>صالح طارق صالح الضيف الله</strong>، طالب تكنولوجيا معلومات عمري 17 عاماً من <strong>الأردن</strong>. أدرس <strong>BITC — تكنولوجيا المعلومات (IT)</strong>، وأنا الآن في <strong>السنة الثانية وأعمل على المستوى الثالث</strong>.",
+    "حصلت على <strong>شهادة بيرسون BTEC للمستوى الثاني في 2025</strong>، وأنهيت سنتي الأولى من المستوى الثالث بتقدير <strong>امتياز (D)</strong>. ليس لأني الأذكى في الغرفة — بل لأني واصلت الحضور عندما أصبحت المادة مملة.",
+    "عملي يتوزّع على أربعة مسارات: <strong>تطوير الويب والتطبيقات</strong>، و<strong>الأمن السيبراني وإدارة الحوادث</strong>، و<strong>تطوير الألعاب</strong> بـ Unity وGodot، و<strong>نمذجة البيانات</strong> بـ SQL. أكتب بـ Python وJavaScript وC++ وC# وDart وSQL.",
+    "علم الحاسوب والأدلة الجنائية الرقمية والشبكات والرسومات هي <strong>اهتماماتي</strong> وليست تخصصي — هي ما أقرأ عنه بعد الدرس. هدفي القادم هو الجامعة، وأفضّل أن أصل إليها بملف أعمال لا بـ GitHub فارغ."
+  ]
+};
+
+const INFO = [
+  {k:{en:"Full name",ar:"الاسم الكامل"}, v:{en:"Saleh Tariq Saleh Al-Deif Allah",ar:"صالح طارق صالح الضيف الله"}},
+  {k:{en:"Date of birth",ar:"تاريخ الميلاد"}, v:{en:"11 September 2009",ar:"11 سبتمبر 2009"}},
+  {k:{en:"Age",ar:"العمر"}, v:"AGE"},
+  {k:{en:"Country",ar:"الدولة"}, v:{en:"Jordan",ar:"الأردن"}},
+  {k:{en:"Programme",ar:"البرنامج"}, v:{en:"BITC — Information Technology",ar:"BITC — تكنولوجيا المعلومات"}},
+  {k:{en:"Stage",ar:"المرحلة"}, v:{en:"Year 2 · Level 3",ar:"السنة الثانية · المستوى الثالث"}},
+  {k:{en:"Year 1 grade",ar:"تقدير السنة الأولى"}, v:{en:"Distinction (D)",ar:"امتياز (D)"}},
+  {k:{en:"Certificate",ar:"الشهادة"}, v:{en:"Pearson BTEC Level 2 — 2025",ar:"بيرسون BTEC المستوى 2 — 2025"}},
+  {k:{en:"Major",ar:"التخصص"}, v:{en:"Information Technology (IT)",ar:"تكنولوجيا المعلومات (IT)"}},
+  {k:{en:"Languages",ar:"اللغات"}, v:{en:"Arabic (native) · English",ar:"العربية (أم) · الإنجليزية"}}
+];
+
+const TIMELINE = [
+  {year:"2022",
+   t:{en:"Where it started",ar:"نقطة البداية"},
+   d:{en:"No course, no mentor, no plan. A search bar and a lot of tabs. I started searching for “how do apps actually work” and never really stopped. Everything after this came from that one habit.",ar:"لا دورة، لا مدرّب، لا خطة. محرّك بحث وكثير من الصفحات المفتوحة. بدأت أبحث عن «كيف تعمل التطبيقات فعلاً» ولم أتوقف. كل ما جاء بعد ذلك بدأ من تلك العادة."},
+   tag:{en:"Exploration · Research",ar:"استكشاف · بحث"}},
+  {year:"2024",
+   t:{en:"From curiosity to structure",ar:"من الفضول إلى التنظيم"},
+   d:{en:"I stopped jumping between topics and started learning properly: a schedule, notes, small projects, and code that had to actually run. This is the year things became measurable.",ar:"توقفت عن التنقل بين المواضيع وبدأت أتعلّم بجدية: جدول، ملاحظات، مشاريع صغيرة، وكود يجب أن يعمل فعلاً. هذه السنة صار التقدّم قابلاً للقياس."},
+   tag:{en:"Structured learning",ar:"تعلّم منظّم"}},
+  {year:"2025",
+   t:{en:"Pearson BTEC — Level 2",ar:"بيرسون BTEC — المستوى 2"},
+   d:{en:"My first formal certificate. It changed the way I work: deliverables, deadlines, documentation. Proof that self-teaching and formal assessment can meet in the same place.",ar:"أول شهادة رسمية لي. غيّرت طريقة عملي: تسليمات ومواعيد وتوثيق. دليل على أن التعلّم الذاتي والتقييم الرسمي يمكن أن يلتقيا في مكان واحد."},
+   tag:{en:"Certificate earned",ar:"شهادة معتمدة"}},
+  {year:"2025 – 2026",
+   t:{en:"BITC — Year 1 to Year 2",ar:"BITC — من السنة الأولى إلى الثانية"},
+   d:{en:"Level 3 began and I finished year one with a Distinction (D). Now in year two, working across development, cybersecurity and data — while keeping my own projects moving outside the classroom.",ar:"بدأ المستوى الثالث وأنهيت السنة الأولى بتقدير امتياز (D). أنا الآن في السنة الثانية أعمل بين التطوير والأمن السيبراني والبيانات — مع استمرار مشاريعي الخاصة خارج الصف."},
+   tag:{en:"Distinction (D)",ar:"امتياز (D)"}},
+  {year:"2027 →",
+   t:{en:"The next chapter",ar:"الفصل القادم"},
+   d:{en:"University, and a specialization I choose deliberately rather than by accident. The target is cybersecurity, computer engineering or AI — one of them, chosen well, and worked on for years.",ar:"الجامعة، وتخصّص أختاره بقرار لا بالمصادفة. الهدف هو الأمن السيبراني أو هندسة الحاسوب أو الذكاء الاصطناعي — واحد منها، يُختار بوعي، ويُعمل عليه لسنوات."},
+   tag:{en:"Target: university",ar:"الهدف: الجامعة"}}
+];
+
+const TABS = [
+  {k:"prog",  n:{en:"Programming",ar:"البرمجة"}},
+  {k:"cyber", n:{en:"Cybersecurity",ar:"الأمن السيبراني"}},
+  {k:"dev",   n:{en:"Development",ar:"التطوير"}},
+  {k:"tools", n:{en:"Tools &amp; Design",ar:"الأدوات والتصميم"}}
+];
+
+const SKILLS = [
+  {c:"prog", n:{en:"Python",ar:"Python"}, v:85},
+  {c:"prog", n:{en:"JavaScript",ar:"JavaScript"}, v:80},
+  {c:"prog", n:{en:"HTML &amp; CSS",ar:"HTML و CSS"}, v:88},
+  {c:"prog", n:{en:"SQL",ar:"SQL"}, v:75},
+  {c:"prog", n:{en:"C#",ar:"C#"}, v:72},
+  {c:"prog", n:{en:"C++",ar:"C++"}, v:68},
+  {c:"prog", n:{en:"Dart / Flutter",ar:"Dart / Flutter"}, v:70},
+
+  {c:"cyber", n:{en:"Kali Linux",ar:"Kali Linux"}, v:76},
+  {c:"cyber", n:{en:"Network security",ar:"أمن الشبكات"}, v:68},
+  {c:"cyber", n:{en:"Incident handling",ar:"إدارة الحوادث"}, v:65},
+  {c:"cyber", n:{en:"Digital forensics",ar:"الأدلة الجنائية الرقمية"}, v:55},
+  {c:"cyber", n:{en:"Technical support",ar:"الدعم الفني"}, v:82},
+
+  {c:"dev", n:{en:"Web development",ar:"تطوير الويب"}, v:84},
+  {c:"dev", n:{en:"App development",ar:"تطوير التطبيقات"}, v:76},
+  {c:"dev", n:{en:"Game development",ar:"تطوير الألعاب"}, v:72},
+  {c:"dev", n:{en:"Data modelling",ar:"نمذجة البيانات"}, v:70},
+  {c:"dev", n:{en:"AI fundamentals",ar:"أساسيات الذكاء الاصطناعي"}, v:60},
+
+  {c:"tools", n:{en:"VS Code",ar:"VS Code"}, v:92},
+  {c:"tools", n:{en:"Unity",ar:"Unity"}, v:74},
+  {c:"tools", n:{en:"Godot",ar:"Godot"}, v:66},
+  {c:"tools", n:{en:"Networking",ar:"الشبكات"}, v:70},
+  {c:"tools", n:{en:"Graphics &amp; design",ar:"الرسومات والتصميم"}, v:68}
+];
+
+const FILTERS = [
+  {k:"all",  n:{en:"All",ar:"الكل"}},
+  {k:"web",  n:{en:"Web",ar:"ويب"}},
+  {k:"app",  n:{en:"Apps",ar:"تطبيقات"}},
+  {k:"cyber",n:{en:"Security",ar:"أمن"}},
+  {k:"game", n:{en:"Games",ar:"ألعاب"}},
+  {k:"data", n:{en:"Data",ar:"بيانات"}},
+  {k:"ai",   n:{en:"AI",ar:"ذكاء اصطناعي"}}
+];
+
+const PROJECTS = [
+  {tag:"web", ico:"🌐",
+   t:{en:"Personal portfolio",ar:"موقعي الشخصي"},
+   d:{en:"The page you are reading. Hand-written HTML, CSS and JavaScript with no framework, full Arabic/English switching, dark and light themes, and zero external requests — it runs from a USB stick.",ar:"الصفحة التي تقرأها الآن. HTML وCSS وJavaScript مكتوبة يدوياً بدون أي إطار عمل، مع تبديل كامل بين العربية والإنجليزية، ووضعين ليلي ونهاري، وبلا أي طلب خارجي — تعمل من ذاكرة USB."},
+   s:["HTML","CSS","JavaScript"]},
+  {tag:"cyber", ico:"🛡️",
+   t:{en:"Cybersecurity home lab",ar:"مختبر أمني منزلي"},
+   d:{en:"An isolated set of virtual machines running Kali Linux, used for reconnaissance drills, packet analysis and incident-response practice — safely offline, with nothing pointed at a real network.",ar:"مجموعة أجهزة وهمية معزولة تعمل بـ Kali Linux، تُستخدم لتمارين الاستطلاع وتحليل الحزم والتدريب على الاستجابة للحوادث — بأمان وبدون اتصال، ولا شيء موجّه إلى شبكة حقيقية."},
+   s:["Kali Linux","Wireshark","VMs"]},
+  {tag:"game", ico:"🎮",
+   t:{en:"Game prototypes",ar:"نماذج ألعاب"},
+   d:{en:"Two small but playable prototypes — one in Unity with C#, one in Godot. Focus on character movement, camera feel and level flow rather than on art.",ar:"نموذجان صغيران قابلان للعب — أحدهما بـ Unity وC# والآخر بـ Godot. التركيز على حركة الشخصية وإحساس الكاميرا وتدفّق المراحل أكثر من الرسوميات."},
+   s:["Unity","Godot","C#"]},
+  {tag:"app", ico:"📱",
+   t:{en:"Flutter mobile app",ar:"تطبيق Flutter"},
+   d:{en:"A cross-platform mobile application built with Flutter and Dart: clean screens, local storage, and a structure I can reuse for the next app instead of starting over.",ar:"تطبيق جوال متعدد المنصات مبني بـ Flutter وDart: شاشات نظيفة، تخزين محلي، وهيكل يمكنني إعادة استخدامه في التطبيق القادم بدل البدء من جديد."},
+   s:["Flutter","Dart","UI"]},
+  {tag:"data", ico:"🗄️",
+   t:{en:"Student records database",ar:"قاعدة بيانات الطلاب"},
+   d:{en:"A normalized SQL schema for a school records system — tables, relationships, views and queries written to answer real questions, not tutorial exercises.",ar:"مخطّط SQL مُطبَّع لنظام سجلات مدرسي — جداول وعلاقات وواجهات عرض واستعلامات كُتبت للإجابة عن أسئلة حقيقية لا عن تمارين تعليمية."},
+   s:["SQL","Data modelling","ERD"]},
+  {tag:"ai", ico:"🤖",
+   t:{en:"AI study assistant",ar:"مساعد دراسي بالذكاء الاصطناعي"},
+   d:{en:"An experimental Python tool that condenses lecture notes and generates practice questions. Rough, unfinished, and the project that taught me the most about working with models.",ar:"أداة تجريبية بـ Python تلخّص ملاحظات المحاضرات وتولّد أسئلة تدريبية. غير مكتملة وخامّة، وهي المشروع الذي علّمني أكثر شيء عن العمل مع النماذج."},
+   s:["Python","AI","APIs"]}
+];
+
+const INTERESTS = [
+  {i:"🧠", t:{en:"Computer science",ar:"علم الحاسوب"},
+   d:{en:"Algorithms, data structures, how machines actually compute. Studied on the side, out of genuine interest.",ar:"الخوارزميات وهياكل البيانات وكيف تحسب الآلة فعلاً. أدرسه على الجانب بدافع اهتمام حقيقي."}},
+  {i:"🔐", t:{en:"Cybersecurity",ar:"الأمن السيبراني"},
+   d:{en:"Offensive and defensive security, threat modelling, and why systems fail in the ways they do.",ar:"الأمن الهجومي والدفاعي، ونمذجة التهديدات، ولماذا تفشل الأنظمة بالطرق التي تفشل بها."}},
+  {i:"🔎", t:{en:"Digital forensics",ar:"الأدلة الجنائية الرقمية"},
+   d:{en:"Recovering and reading evidence from devices — the part of security that has to be provable.",ar:"استخراج الأدلة من الأجهزة وقراءتها — الجزء من الأمن الذي يجب أن يكون قابلاً للإثبات."}},
+  {i:"✅", t:{en:"Digital verification",ar:"التحقق الرقمي"},
+   d:{en:"Identity, authenticity and trust online: how we prove something is what it claims to be.",ar:"الهوية والموثوقية والثقة على الإنترنت: كيف نثبت أن شيئاً هو ما يدّعيه."}},
+  {i:"⚙️", t:{en:"Computer engineering",ar:"هندسة الحاسوب"},
+   d:{en:"Hardware meeting software — how architecture, memory and processors shape what code can do.",ar:"التقاء العتاد بالبرمجيات — كيف تشكّل البنية والذاكرة والمعالجات ما يمكن للكود فعله."}},
+  {i:"🤖", t:{en:"Artificial intelligence",ar:"الذكاء الاصطناعي"},
+   d:{en:"Models, training, and the uncomfortable question of when to trust an output.",ar:"النماذج والتدريب والسؤال المقلق: متى نثق بمخرَج ما."}},
+  {i:"🌐", t:{en:"Networking",ar:"الشبكات"},
+   d:{en:"Protocols, routing and traffic analysis — the layer under everything I build.",ar:"البروتوكولات والتوجيه وتحليل حركة الشبكة — الطبقة التي يجلس عليها كل ما أبنيه."}},
+  {i:"🎨", t:{en:"Graphics &amp; design",ar:"الرسومات والتصميم"},
+   d:{en:"Visual composition, layout and why a clean interface feels effortless to use.",ar:"التكوين البصري والتنسيق ولماذا تبدو الواجهة النظيفة سهلة بلا مجهود."}}
+];
+
+const TIPS = [
+  {t:{en:"A certificate opens the door. A portfolio keeps it open.",ar:"الشهادة تفتح الباب، وملف الأعمال يبقيه مفتوحاً."},
+   d:{en:"Nobody hires you because you passed Level 2. They hire you because you can show something that works. Build three real things before you build ten half-things.",ar:"لا أحد يوظفك لأنك نجحت في المستوى الثاني، بل لأنك تستطيع أن تُظهر شيئاً يعمل. ابنِ ثلاثة أشياء حقيقية قبل أن تبني عشرة أنصاف أشياء."}},
+  {t:{en:"Choose one specialization before you turn 19.",ar:"اختر تخصصاً واحداً قبل أن تكمل التاسعة عشرة."},
+   d:{en:"Cybersecurity, embedded systems, mobile, AI — all good, but not all at once. Being decent at four things loses to being excellent at one and competent at the rest.",ar:"الأمن السيبراني أو الأنظمة المدمجة أو الموبايل أو الذكاء الاصطناعي — كلها جيدة، لكن ليس في وقت واحد. أن تكون جيداً في أربعة يأتي بعد أن تكون ممتازاً في واحد ومتمكناً من الباقي."}},
+  {t:{en:"Put everything on GitHub, even the ugly stuff.",ar:"ارفع كل شيء على GitHub، حتى القبيح منه."},
+   d:{en:"Nobody reads your README when you apply — they read it after you impress them. But an empty account loses you the interview before it starts. A messy account beats an empty one every time.",ar:"لا أحد يقرأ ملف README عند التقديم، بل يقرأه بعد أن يُعجَب. لكن حساباً فارغاً يخسرك المقابلة قبل أن تبدأ. الحساب الفوضوي دائماً أفضل من الفارغ."}},
+  {t:{en:"Do not wait for university to teach you what documentation can.",ar:"لا تنتظر الجامعة لتعلّمك ما تعلّمه الوثائق."},
+   d:{en:"I learned before university because I started at 13 with a search bar. The gap between you and a graduate is not talent — it is four years of deliberate practice.",ar:"تعلّمت قبل الجامعة لأني بدأت في الثالثة عشرة بمحرّك بحث. الفرق بينك وبين الخريج ليس الموهبة، بل أربع سنوات من التدريب المنظّم."}},
+  {t:{en:"Fundamentals age slowly. Frameworks expire.",ar:"الأساسيات تشيخ ببطء، والأطر تموت."},
+   d:{en:"A JavaScript framework you learn today may be gone in three years. Networking, operating systems, data structures and SQL will still be there when you are thirty.",ar:"إطار JavaScript تتعلّمه اليوم قد يختفي بعد ثلاث سنوات. أما الشبكات وأنظمة التشغيل وهياكل البيانات وSQL فستبقى حتى سن الثلاثين."}},
+  {t:{en:"English is a technical skill, not a school subject.",ar:"الإنجليزية مهارة تقنية، لا مادة مدرسية."},
+   d:{en:"Every real document, error message and conference talk is in English. Read the docs in English even when it hurts — it stops hurting in about six months.",ar:"كل وثيقة حقيقية ورسالة خطأ ومحاضرة هي بالإنجليزية. اقرأ الوثائق بالإنجليزية حتى لو كان ذلك مؤلماً — سيخف الألم بعد ستة أشهر."}},
+  {t:{en:"Get comfortable being bad at things in public.",ar:"تدرّب على أن تكون سيئاً أمام الناس."},
+   d:{en:"Ask the question that sounds stupid. Show the broken project. Publish the first draft. The people who never look bad publicly never learn fast privately either.",ar:"اسأل السؤال الذي يبدو غبياً. اعرض المشروع المعطوب. انشر المسودّة الأولى. من لا يظهر عليه القصور علناً لا يتعلّم بسرعة سراً أيضاً."}},
+  {t:{en:"Protect your own accounts first.",ar:"احمِ حساباتك أنت أولاً."},
+   d:{en:"Two-factor authentication everywhere, a password manager, no reuse. The most common way a security student gets embarrassed is being the easiest target in the room.",ar:"تحقّق بخطوتين في كل مكان، ومدير كلمات مرور، وبلا تكرار. أكثر ما يُحرج طالب أمن سيبراني أن يكون هو أسهل هدف في الغرفة."}},
+  {t:{en:"Ask for feedback from people two steps ahead, not ten.",ar:"اطلب الملاحظات من شخص متقدم عليك بخطوتين، لا بعشر."},
+   d:{en:"A senior engineer will answer “look at this later.” A student one year ahead of you will actually sit with you and explain what is wrong. Choose your mentors by usefulness, not by title.",ar:"المهندس الخبير سيقول «انظُر لهذا لاحقاً»، أما طالب متقدم عليك بسنة فسيجلس معك ويشرح ما الخطأ. اختر مرشديك بالنفع لا باللقب."}},
+  {t:{en:"One focused hour every day beats ten hours on Friday.",ar:"ساعة مركزة كل يوم أفضل من عشر ساعات يوم الجمعة."},
+   d:{en:"From 2022 to now, nothing impressive happened on a single spectacular day. It happened every ordinary day that I opened the editor anyway.",ar:"من 2022 حتى اليوم، لا شيء مذهل حدث في يوم واحد استثنائي. كل ما حدث جاء من كل يوم عادي فتحتُ فيه محرر الكود رغم كل شيء."}}
+];
+
+const ROADMAP = [
+  {m:{en:"Months 1 – 6",ar:"الأشهر 1 – 6"},
+   h:{en:"Finish strong",ar:"أنهِ بقوة"},
+   li:[
+     {en:"Finish Level 3 with a Distinction",ar:"إنهاء المستوى الثالث بتقدير امتياز"},
+     {en:"Ship two complete portfolio projects",ar:"إطلاق مشروعين كاملين في ملف الأعمال"},
+     {en:"Go deep on Python and SQL",ar:"التعمّق في Python وSQL"},
+     {en:"Reach a solid B2 in English",ar:"الوصول إلى مستوى B2 جيد في الإنجليزية"}
+   ]},
+  {m:{en:"Months 6 – 18",ar:"الأشهر 6 – 18"},
+   h:{en:"Pick a lane",ar:"اختر مسارك"},
+   li:[
+     {en:"Choose: security track or software track",ar:"القرار: مسار الأمن أم مسار البرمجيات"},
+     {en:"Start a certification path (CCNA or CompTIA)",ar:"بدء مسار شهادة (CCNA أو CompTIA)"},
+     {en:"Apply for a junior role or internship",ar:"التقديم لوظيفة مبتدئ أو تدريب"},
+     {en:"Read one technical book a quarter",ar:"قراءة كتاب تقني كل ثلاثة أشهر"}
+   ]},
+  {m:{en:"Months 18 – 30",ar:"الأشهر 18 – 30"},
+   h:{en:"Build proof",ar:"ابنِ الدليل"},
+   li:[
+     {en:"Prepare for university applications",ar:"التحضير لطلبات الجامعة"},
+     {en:"Take on a real client or freelance work",ar:"العمل مع عميل حقيقي أو عمل حر"},
+     {en:"Contribute to one open-source project",ar:"المساهمة في مشروع مفتوح المصدر"},
+     {en:"Write publicly about what you learn",ar:"الكتابة علناً عمّا تتعلّمه"}
+   ]},
+  {m:{en:"Months 30 – 36",ar:"الأشهر 30 – 36"},
+   h:{en:"Turn the corner",ar:"انعطف نحو الاحتراف"},
+   li:[
+     {en:"Secure a serious internship",ar:"الحصول على تدريب جدي"},
+     {en:"Specialise with one advanced certificate",ar:"التخصص بشهادة متقدمة واحدة"},
+     {en:"Teach one younger student what you know",ar:"تعليم طالب أصغر ما تعرفه"},
+     {en:"Decide where you want to be at 25",ar:"تحديد أين تريد أن تكون في الخامسة والعشرين"}
+   ]}
+];
+
+const SOCIALS = [
+  {k:"github",  n:"GitHub",    u:"https://github.com/salhaldyfallh7-hue"},
+  {k:"email",   n:"Email",     u:"mailto:" + EMAIL},
+  {k:"whatsapp",n:"WhatsApp",  u:"https://wa.me/962798131596"},
+  {k:"telegram",n:"Telegram",  u:"https://t.me/Fpesd5"},
+  {k:"facebook",n:"Facebook",  u:"https://www.facebook.com/saleh.tarq.atefallh"},
+  {k:"tiktok",  n:"TikTok",    u:"https://www.tiktok.com/@s__a_2009.aldyfallh?is_from_webapp=1&sender_device=pc"}
+];
+
+/* ---------------- state ---------------- */
+let LANG = localStorage.getItem("st-lang") || "en";
+let THEME = localStorage.getItem("st-theme") || "dark";
+let activeTab = "prog";
+let activeFilter = "all";
+
+const el = (s, r = document) => r.querySelector(s);
+const els = (s, r = document) => Array.from(r.querySelectorAll(s));
+const tr = (o) => (o && (o[LANG] !== undefined ? o[LANG] : o.en)) || "";
+
+/* ---------------- icons ---------------- */
+function icon(k){
+  const a = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+  switch(k){
+    case "github":
+      return '<svg '+a+'><circle cx="6" cy="5" r="2.3"/><circle cx="6" cy="19" r="2.3"/><circle cx="18" cy="9" r="2.3"/><path d="M6 7.3v9.4"/><path d="M18 11.3c0 3.2-2.4 4.4-5.2 5-1.9.4-2.8.8-2.8 1.7"/></svg>';
+    case "email":
+      return '<svg '+a+'><rect x="2.5" y="5" width="19" height="14" rx="2.6"/><path d="m3.4 7.2 8.6 6 8.6-6"/></svg>';
+    case "whatsapp":
+      return '<svg '+a+'><path d="M20.6 11.7A8.5 8.5 0 0 1 7.9 19.2L3.4 20.6l1.5-4.4A8.5 8.5 0 1 1 20.6 11.7Z"/><path d="M8.7 8c-.4.1-.7.3-.9.6-.4.6-.5 1.5.3 2.8.9 1.4 2 2.3 2.9 2.9 1.3.8 2.2.8 2.8.3.3-.2.5-.5.5-.9 0-.2 0-.3-.2-.4l-1.3-.7c-.2-.1-.3 0-.4.1l-.4.5c-.1.1-.2.1-.4.1-.5-.2-1.1-.6-1.6-1.1-.5-.5-.9-1-1.1-1.6-.1-.2 0-.3.1-.4l.5-.4c.1-.1.2-.2.1-.4l-.7-1.3c-.1-.2-.2-.2-.4-.2Z"/></svg>';
+    case "telegram":
+      return '<svg '+a+'><path d="M21 4.4 2.9 11.2c-.8.3-.8 1.2 0 1.5l4.4 1.5 1.7 5.2c.2.6 1 .7 1.4.2l2.3-2.6 4.3 3.1c.6.4 1.4.1 1.6-.6L22.4 5.6c.2-.9-.6-1.5-1.4-1.2Z"/><path d="m7.4 14.2 9.9-6.6-7.6 7.7"/></svg>';
+    case "discord":
+      return '<svg '+a+'><path d="M6.6 7.4h10.8a3.1 3.1 0 0 1 3.1 3.1v4.6a3.1 3.1 0 0 1-3.1 3.1h-1.2l-1.6 2.2v-2.2H6.6a3.1 3.1 0 0 1-3.1-3.1v-4.6a3.1 3.1 0 0 1 3.1-3.1Z"/><circle cx="9.5" cy="12.6" r="1.3" fill="currentColor" stroke="none"/><circle cx="14.5" cy="12.6" r="1.3" fill="currentColor" stroke="none"/></svg>';
+    case "facebook":
+      return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 21.9v-7.2h2.4l.5-2.9h-2.9V10c0-.8.3-1.4 1.5-1.4h1.5V6.1c-.5-.1-1.4-.2-2.4-.2-2.4 0-4 1.4-4 3.9v2h-2.3v2.9h2.3v7.2Z"/></svg>';
+    case "tiktok":
+      return '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.1 3c.3 2.1 1.6 3.5 3.7 3.7v2.7c-1.5.1-2.7-.3-3.8-1.2v5.6a4.9 4.9 0 1 1-4.9-4.9c.3 0 .6 0 .9.1v2.8a2.1 2.1 0 1 0 1.4 2V3Z"/></svg>';
+  }
+  return "";
+}
+
+/* ---------------- renderers ---------------- */
+function renderNav(){
+  const items = [
+    ["home","nav.home"],["about","nav.about"],["journey","nav.journey"],["skills","nav.skills"],
+    ["projects","nav.projects"],["interests","nav.interests"],["advice","nav.advice"],["contact","nav.contact"]
+  ];
+  el("#navLinks").innerHTML = items.map(function(it){
+    return '<a href="#'+it[0]+'" data-sec="'+it[0]+'">'+UI[LANG][it[1]]+'</a>';
+  }).join("");
+  el("#brandName").textContent = LANG === "en" ? "Saleh Tariq" : "صالح طارق";
+}
+
+function renderHero(){
+  const a = ageParts();
+  el("#heroName").textContent = LANG === "en" ? "Saleh Tariq" : "صالح طارق";
+  el("#capLeft").textContent = a.y + " " + UI[LANG]["cap.age"];
+  el("#capRight").textContent = UI[LANG]["cap.loc"];
+  el("#fc1").textContent = LANG === "en" ? "Distinction · D" : "امتياز · D";
+  el("#fc2").textContent = LANG === "en" ? "BTEC L2 · 2025" : "BTEC م2 · 2025";
+  el("#chips").innerHTML = CHIPS.map(function(c){
+    return '<span class="chip'+(c.k?" k":"")+'">'+tr(c)+'</span>';
+  }).join("");
+  startTyping();
+}
+
+function renderAbout(){
+  el("#aboutText").innerHTML = ABOUT_P[LANG].map(function(p){ return "<p>"+p+"</p>"; }).join("");
+  const a = ageParts();
+  el("#infoGrid").innerHTML = INFO.map(function(r){
+    let v = r.v;
+    if (v === "AGE"){
+      v = LANG === "en"
+        ? a.y + " years, " + a.m + " months, " + a.d + " days"
+        : a.y + " سنة و " + a.m + " شهر و " + a.d + " يوم";
+    } else { v = tr(v); }
+    return '<div class="info-row"><span>'+tr(r.k)+'</span><span>'+v+'</span></div>';
+  }).join("");
+}
+
+function renderTimeline(){
+  el("#timeline").innerHTML = TIMELINE.map(function(it){
+    return '<div class="tl-item reveal"><div class="tl-card">'
+      + '<div class="tl-year">'+it.year+'</div>'
+      + '<div class="tl-title">'+tr(it.t)+'</div>'
+      + '<div class="tl-desc">'+tr(it.d)+'</div>'
+      + '<span class="tl-tag">'+tr(it.tag)+'</span>'
+      + '</div></div>';
+  }).join("");
+}
+
+function renderSkills(){
+  el("#skillTabs").innerHTML = TABS.map(function(t){
+    return '<button class="tab'+(t.k===activeTab?" on":"")+'" data-tab="'+t.k+'">'+tr(t.n)+'</button>';
+  }).join("");
+  const list = SKILLS.filter(function(s){ return s.c === activeTab; });
+  el("#skillGrid").innerHTML = list.map(function(s){
+    return '<div class="skill"><div class="skill-top"><span class="skill-name">'+tr(s.n)
+      + '</span><span class="skill-pct">'+s.v+'%</span></div>'
+      + '<div class="bar"><i data-w="'+s.v+'"></i></div></div>';
+  }).join("");
+  els("#skillTabs .tab").forEach(function(b){
+    b.onclick = function(){ activeTab = b.dataset.tab; renderSkills(); };
+  });
+  requestAnimationFrame(function(){
+    els("#skillGrid .bar i").forEach(function(i){
+      setTimeout(function(){ i.style.width = i.dataset.w + "%"; }, 60);
+    });
+  });
+}
+
+function renderProjects(){
+  el("#projFilters").innerHTML = FILTERS.map(function(f){
+    return '<button class="tab'+(f.k===activeFilter?" on":"")+'" data-f="'+f.k+'">'+tr(f.n)+'</button>';
+  }).join("");
+  const list = PROJECTS.filter(function(p){ return activeFilter === "all" || p.tag === activeFilter; });
+  el("#projGrid").innerHTML = list.map(function(p){
+    return '<article class="proj"><div class="proj-ico">'+p.ico+'</div>'
+      + '<h3>'+tr(p.t)+'</h3><p>'+tr(p.d)+'</p>'
+      + '<div class="tags">'+p.s.map(function(x){ return '<span class="tag">'+x+'</span>'; }).join("")+'</div>'
+      + '</article>';
+  }).join("");
+  els("#projFilters .tab").forEach(function(b){
+    b.onclick = function(){ activeFilter = b.dataset.f; renderProjects(); };
+  });
+}
+
+function renderInterests(){
+  el("#intGrid").innerHTML = INTERESTS.map(function(o){
+    return '<div class="int"><div class="int-ico">'+o.i+'</div><h3>'+tr(o.t)+'</h3><p>'+tr(o.d)+'</p></div>';
+  }).join("");
+}
+
+function renderAdvice(){
+  el("#tips").innerHTML = TIPS.map(function(t,i){
+    const num = LANG === "ar" ? "نصيحة " + (i+1) : "TIP " + String(i+1).padStart(2,"0");
+    return '<div class="tip"><div class="tip-n">'+num+'</div><h3>'+tr(t.t)+'</h3><p>'+tr(t.d)+'</p></div>';
+  }).join("");
+  el("#roadmap").innerHTML = ROADMAP.map(function(p){
+    return '<div class="phase"><div class="phase-m">'+tr(p.m)+'</div><h4>'+tr(p.h)+'</h4><ul>'
+      + p.li.map(function(x){ return '<li>'+tr(x)+'</li>'; }).join("")
+      + '</ul></div>';
+  }).join("");
+}
+
+function renderContact(){
+  el("#socials").innerHTML = SOCIALS.map(function(s){
+    return '<a class="soc" data-c="'+s.k+'" href="'+s.u+'" target="_blank" rel="noopener" title="'+s.n+'">'
+      + icon(s.k) + '<span>'+s.n+'</span></a>';
+  }).join("");
+  el("#copyBtn").textContent = UI[LANG]["contact.copy"];
+  el("#emailText").textContent = EMAIL;
+  el("#footerText").innerHTML = UI[LANG]["footer.rights"];
+}
+
+function renderAll(){
+  renderNav(); renderHero(); renderAbout(); renderTimeline();
+  renderSkills(); renderProjects(); renderInterests(); renderAdvice(); renderContact();
+  observeReveals();
+}
+
+/* ---------------- typing ---------------- */
+const ROLES = {
+  en:["IT Student — BITC, Year 2","Web &amp; App Developer","Cybersecurity Enthusiast","Game Development Learner","Python · SQL · Flutter · C#"],
+  ar:["طالب تكنولوجيا معلومات — BITC، السنة الثانية","مطوّر ويب وتطبيقات","مهتم بالأمن السيبراني","متعلّم تطوير ألعاب","Python · SQL · Flutter · C#"]
+};
+let typeTimer = null;
+function startTyping(){
+  if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+  const node = el("#typeText");
+  const arr = ROLES[LANG];
+  let i = 0, j = 0, del = false;
+  function tick(){
+    const word = arr[i];
+    if (!del){
+      node.textContent = word.slice(0, ++j);
+      if (j >= word.length){ del = true; clearTimeout(hold); }
+    } else {
+      node.textContent = word.slice(0, --j);
+      if (j <= 0){ del = false; i = (i+1) % arr.length; }
+    }
+  }
+  let hold;
+  function loop(){
+    const word = arr[i];
+    if (!del){
+      j++;
+      node.textContent = word.slice(0, j);
+      if (j >= word.length){ del = true; typeTimer = setTimeout(loop, 1600); return; }
+      typeTimer = setTimeout(loop, 45);
+    } else {
+      j--;
+      node.textContent = word.slice(0, Math.max(j,0));
+      if (j <= 0){ del = false; i = (i+1) % arr.length; typeTimer = setTimeout(loop, 250); return; }
+      typeTimer = setTimeout(loop, 22);
+    }
+  }
+  node.textContent = "";
+  j = 0; del = false;
+  typeTimer = setTimeout(loop, 300);
+}
+
+/* ---------------- language & theme ---------------- */
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+  els("[data-i18n]").forEach(function(n){
+    const k = n.dataset.i18n;
+    n.innerHTML = UI[LANG][k] !== undefined ? UI[LANG][k] : (UI.en[k] || "");
+  });
+  el("#langBtn").textContent = LANG === "en" ? "AR" : "EN";
+  renderAll();
+}
+
+function applyTheme(){
+  document.documentElement.setAttribute("data-theme", THEME);
+  el("#themeBtn").textContent = THEME === "dark" ? "☾" : "☀";
+}
+
+/* ---------------- reveal ---------------- */
+let io = null;
+function observeReveals(){
+  if (!("IntersectionObserver" in window)) { els(".reveal").forEach(function(n){ n.classList.add("in"); }); return; }
+  if (io) io.disconnect();
+  io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els(".reveal").forEach(function(n){ io.observe(n); });
+}
+
+/* ---------------- counters ---------------- */
+function runCounters(){
+  els(".count").forEach(function(n){
+    const to = +n.dataset.to;
+    let cur = 0;
+    const step = Math.max(1, Math.round(to / 34));
+    const t = setInterval(function(){
+      cur += step;
+      if (cur >= to){ cur = to; clearInterval(t); }
+      n.textContent = cur + (to >= 4 ? "+" : "");
+    }, 36);
+  });
+}
+
+/* ---------------- boot ---------------- */
+document.addEventListener("DOMContentLoaded", function(){
+  applyTheme();
+  applyLang();
+
+  el("#langBtn").onclick = function(){
+    LANG = LANG === "en" ? "ar" : "en";
+    localStorage.setItem("st-lang", LANG);
+    applyLang();
+  };
+
+  el("#themeBtn").onclick = function(){
+    THEME = THEME === "dark" ? "light" : "dark";
+    localStorage.setItem("st-theme", THEME);
+    applyTheme();
+  };
+
+  el("#burger").onclick = function(){ el("#navLinks").classList.toggle("open"); };
+  els("#navLinks").forEach(function(){});
+  document.addEventListener("click", function(e){
+    if (e.target.closest("#navLinks a")) el("#navLinks").classList.remove("open");
+  });
+
+  el("#pfImg").onerror = function(){
+    this.style.display = "none";
+    el("#pfFallback").style.display = "grid";
+  };
+
+  el("#copyBtn").onclick = function(){
+    const done = function(){
+      const t = el("#toast");
+      t.textContent = LANG === "en" ? "Email copied" : "تم نسخ البريد";
+      t.classList.add("show");
+      setTimeout(function(){ t.classList.remove("show"); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(EMAIL).then(done).catch(done);
+    } else { done(); }
+  };
+
+  window.addEventListener("scroll", function(){
+    const h = document.documentElement;
+    const p = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    el("#progress").style.width = p + "%";
+    el("#nav").classList.toggle("scrolled", h.scrollTop > 20);
+    el("#toTop").classList.toggle("show", h.scrollTop > 500);
+    if (h.scrollTop > 400) runCounters();
+  }, { passive: true });
+
+  el("#toTop").onclick = function(){ window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+  // active nav section
+  const secs = ["home","about","journey","skills","projects","interests","advice","contact"];
+  const spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        els("#navLinks a").forEach(function(a){ a.classList.toggle("active", a.dataset.sec === e.target.id); });
+      }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  secs.forEach(function(id){ const s = document.getElementById(id); if (s) spy.observe(s); });
+
+  setTimeout(function(){ runCounters(); }, 900);
+});
+</script>
+</body>
+</html>
